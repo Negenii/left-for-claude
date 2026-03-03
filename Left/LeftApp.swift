@@ -1,32 +1,25 @@
-//
-//  LeftApp.swift
-//  Left
-//
-//  Created by Evgeny Ugreninov on 03.03.2026.
-//
-
 import SwiftUI
-import SwiftData
 
 @main
 struct LeftApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    @State private var model = UsageModel()
 
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        MenuBarExtra {
+            MenuView(model: model)
+        } label: {
+            MenuBarLabel(menuBarText: model.menuBarText, status: model.menuBarStatus)
         }
-        .modelContainer(sharedModelContainer)
+        .menuBarExtraStyle(.window)
+
+        Window("Sign in to Claude.ai", id: "login") {
+            LoginView(model: model)
+        }
+        .windowResizability(.contentSize)
+
+        Window("Left Settings", id: "settings") {
+            SettingsView(model: model)
+        }
+        .windowResizability(.contentSize)
     }
 }
