@@ -2,6 +2,11 @@
 
 A native macOS menu bar app that shows your real-time [Claude.ai](https://claude.ai) usage — session limits, weekly limits, and extra credits — at a glance.
 
+<table><tr>
+  <td><img src="round_view.png" alt="Compact view with circular progress rings" width="320"></td>
+  <td><img src="list_view.png" alt="List view with progress bars" width="280"></td>
+</tr></table>
+
 Left for Claude is a Swift/SwiftUI rewrite of [claude-bar](https://github.com/BOUSHABAMohammed/claude-bar), a Python menu bar tool by BOUSHABAMohammed. The original app used `rumps` for the menu bar UI, `rookiepy` for browser cookie extraction, and `curl-cffi` for TLS fingerprint spoofing. Left for Claude replaces all of that with a single hidden WKWebView that handles both authentication and API calls natively.
 
 ## What it shows
